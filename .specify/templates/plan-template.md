@@ -3,11 +3,13 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See
+`.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Extract from feature spec: primary requirement + technical approach from
+research]
 
 ## Technical Context
 
@@ -17,21 +19,34 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript [version]
+**Primary Dependencies**: [e.g., Next.js, Fastify, OpenRouter SDK, pg]
+**Storage**: PostgreSQL for chat logs
+**Testing**: [e.g., vitest, playwright, integration tests]
+**Target Platform**: Web backend plus embeddable browser widget
+**Project Type**: Monorepo
+**Performance Goals**: [domain-specific and token-budget goals]
+**Constraints**: Backend-first delivery, low token cost, vector store behind an
+abstraction, no fake features without tests
+**Scale/Scope**: [expected tenants, conversations, widget embeds, or NEEDS
+CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- `Spec-Driven Delivery`: Confirm the plan traces back to approved user stories,
+  requirements, success criteria, and the declared production-shaped MVP.
+- `Independently Testable Increments`: Define the smallest deliverable slice for
+  each user story, showing backend-first sequencing and widget integration.
+- `No Fake Features, Verification Required`: List the exact commands, checks,
+  and test coverage proving the feature is real; document any gaps immediately.
+- `Fixed Platform Constraints`: Confirm the solution stays within a TypeScript
+  monorepo, uses OpenRouter, PostgreSQL chat logs, and a vector store
+  abstraction.
+- `Cost-Aware Traceable Delivery`: Record file paths, contracts, and the
+  low-cost token strategy so another contributor can continue without
+  re-discovery.
 
 ## Project Structure
 
@@ -39,12 +54,12 @@
 
 ```text
 specs/[###-feature]/
-├── plan.md              # This file (/speckit.plan command output)
-├── research.md          # Phase 0 output (/speckit.plan command)
-├── data-model.md        # Phase 1 output (/speckit.plan command)
-├── quickstart.md        # Phase 1 output (/speckit.plan command)
-├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+|-- plan.md              # This file (/speckit.plan command output)
+|-- research.md          # Phase 0 output (/speckit.plan command)
+|-- data-model.md        # Phase 1 output (/speckit.plan command)
+|-- quickstart.md        # Phase 1 output (/speckit.plan command)
+|-- contracts/           # Phase 1 output (/speckit.plan command)
+`-- tasks.md             # Phase 2 output (/speckit.tasks command)
 ```
 
 ### Source Code (repository root)
@@ -56,39 +71,26 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+apps/
+|-- backend/
+|   |-- src/
+|   |   |-- api/
+|   |   |-- services/
+|   |   |-- llm/
+|   |   |-- storage/
+|   |   `-- vectors/
+|   `-- tests/
+`-- widget/
+    |-- src/
+    |   |-- components/
+    |   |-- embed/
+    |   `-- services/
+    `-- tests/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+packages/
+|-- shared/
+|-- config/
+`-- sdk/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

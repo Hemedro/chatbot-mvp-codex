@@ -1,0 +1,315 @@
+openapi: 3.1.0
+info:
+  title: Chat Widget MVP API
+  version: 0.1.0
+  description: Backend-first API contract for the embeddable chat widget and staff transcript review.
+servers:
+  - url: https://api.example.com
+paths:
+  /api/widget/sessions:
+    post:
+      summary: Create or restore a widget conversation session
+      operationId: createWidgetSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '201':
+          description: Session created or restored
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+  /api/widget/sessions/{sessionId}:
+    get:
+      summary: Get a resumable widget conversation transcript
+      operationId: getWidgetSession
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Session transcript
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '404':
+          description: Session not found or expired
+  /api/widget/sessions/{sessionId}/messages:
+    post:
+      summary: Submit a visitor message and receive an assistant reply or fallback
+      operationId: createWidgetMessage
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMessageRequest'
+      responses:
+        '201':
+          description: Assistant reply created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateMessageResponse'
+        '409':
+          description: Session expired or unavailable
+  /api/admin/conversations:
+    get:
+      summary: List retained conversations for authenticated staff reviewers
+      operationId: listAdminConversations
+      security:
+        - staffSso: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Paginated conversations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminConversationListResponse'
+        '401':
+          description: Staff SSO required
+  /api/admin/conversations/{sessionId}:
+    get:
+      summary: Get a single conversation transcript for staff review
+      operationId: getAdminConversation
+      security:
+        - staffSso: []
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Conversation transcript
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminConversationResponse'
+        '401':
+          description: Staff SSO required
+        '404':
+          description: Conversation not found
+components:
+  securitySchemes:
+    staffSso:
+      type: openIdConnect
+      openIdConnectUrl: https://sso.example.com/.well-known/openid-configuration
+  parameters:
+    SessionId:
+      in: path
+      name: sessionId
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    CreateSessionRequest:
+      type: object
+      required:
+        - browserSessionKey
+        - hostDomain
+        - hostPageUrl
+      properties:
+        browserSessionKey:
+          type: string
+        hostDomain:
+          type: string
+        hostPageUrl:
+          type: string
+          format: uri
+    CreateMessageRequest:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+          minLength: 1
+    SessionResponse:
+      type: object
+      required:
+        - session
+        - messages
+      properties:
+        session:
+          $ref: '#/components/schemas/ConversationSession'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+    CreateMessageResponse:
+      type: object
+      required:
+        - visitorMessage
+        - assistantMessage
+        - usage
+      properties:
+        visitorMessage:
+          $ref: '#/components/schemas/Message'
+        assistantMessage:
+          $ref: '#/components/schemas/Message'
+        usage:
+          $ref: '#/components/schemas/UsageRecord'
+    AdminConversationListResponse:
+      type: object
+      required:
+        - items
+        - page
+        - pageSize
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConversationSummary'
+        page:
+          type: integer
+        pageSize:
+          type: integer
+    AdminConversationResponse:
+      type: object
+      required:
+        - session
+        - messages
+        - usage
+      properties:
+        session:
+          $ref: '#/components/schemas/ConversationSession'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        usage:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageRecord'
+    ConversationSummary:
+      type: object
+      required:
+        - id
+        - hostDomain
+        - lastMessageAt
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        hostDomain:
+          type: string
+        lastMessageAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [active, fallback_only, closed, expired]
+    ConversationSession:
+      type: object
+      required:
+        - id
+        - browserSessionKey
+        - status
+        - hostDomain
+        - hostPageUrl
+        - startedAt
+        - lastMessageAt
+        - expiresAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        browserSessionKey:
+          type: string
+        status:
+          type: string
+          enum: [active, fallback_only, closed, expired]
+        hostDomain:
+          type: string
+        hostPageUrl:
+          type: string
+          format: uri
+        startedAt:
+          type: string
+          format: date-time
+        lastMessageAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+    Message:
+      type: object
+      required:
+        - id
+        - role
+        - content
+        - status
+        - createdAt
+        - retrievalUsed
+      properties:
+        id:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum: [visitor, assistant, system]
+        content:
+          type: string
+        status:
+          type: string
+          enum: [accepted, completed, fallback, failed]
+        createdAt:
+          type: string
+          format: date-time
+        retrievalUsed:
+          type: boolean
+        fallbackReason:
+          type: string
+          enum: [token_budget, provider_unavailable, safety, none]
+    UsageRecord:
+      type: object
+      required:
+        - provider
+        - modelRoute
+        - promptTokens
+        - completionTokens
+        - estimatedCostUsd
+        - budgetThreshold
+        - budgetOutcome
+      properties:
+        provider:
+          type: string
+        modelRoute:
+          type: string
+        promptTokens:
+          type: integer
+          minimum: 0
+        completionTokens:
+          type: integer
+          minimum: 0
+        estimatedCostUsd:
+          type: number
+          format: float
+          minimum: 0
+        budgetThreshold:
+          type: integer
+          minimum: 0
+        budgetOutcome:
+          type: string
+          enum: [within_budget, fallback_triggered]
