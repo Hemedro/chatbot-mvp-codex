@@ -34,15 +34,15 @@ implementation and testing of each story.
 
 **Purpose**: Initialize the TypeScript monorepo and shared developer tooling
 
-- [ ] T001 Create monorepo workspace manifests in `package.json`,
+- [x] T001 Create monorepo workspace manifests in `package.json`,
   `pnpm-workspace.yaml`, and `tsconfig.base.json`
-- [ ] T002 Create app and package skeletons in `apps/backend/`, `apps/widget/`,
+- [x] T002 Create app and package skeletons in `apps/backend/`, `apps/widget/`,
   `packages/shared/`, `packages/config/`, and `packages/sdk/`
-- [ ] T003 [P] Configure repository linting and formatting in `.eslintrc.cjs`,
+- [x] T003 [P] Configure repository linting and formatting in `.eslintrc.cjs`,
   `.prettierrc`, and `.editorconfig`
-- [ ] T004 [P] Configure shared TypeScript and build settings in
+- [x] T004 [P] Configure shared TypeScript and build settings in
   `packages/config/src/tsconfig/*.json` and root `turbo.json`
-- [ ] T005 [P] Configure Vitest and Playwright workspace entry points in
+- [x] T005 [P] Configure Vitest and Playwright workspace entry points in
   `vitest.workspace.ts` and `playwright.config.ts`
 
 ---
@@ -54,32 +54,32 @@ infrastructure required by all user stories
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Create shared Zod schemas and API types from the contract in
+- [x] T006 Create shared Zod schemas and API types from the contract in
   `packages/shared/src/contracts/chat.ts` and
   `packages/shared/src/contracts/admin.ts`
-- [ ] T007 [P] Set up Drizzle schema and PostgreSQL migrations for core entities
+- [x] T007 [P] Set up Drizzle schema and PostgreSQL migrations for core entities
   in `apps/backend/src/storage/schema/*.ts` and
   `apps/backend/src/storage/migrations/*`
-- [ ] T008 [P] Implement database client and repository base utilities in
+- [x] T008 [P] Implement database client and repository base utilities in
   `apps/backend/src/storage/db.ts` and
   `apps/backend/src/storage/repositories/base-repository.ts`
-- [ ] T009 [P] Implement OpenRouter client, model routing, and token-budget
+- [x] T009 [P] Implement OpenRouter client, model routing, and token-budget
   policy utilities in `apps/backend/src/llm/openrouter-client.ts`,
   `apps/backend/src/llm/model-policy.ts`, and
   `apps/backend/src/usage/token-budget.ts`
-- [ ] T010 [P] Implement vector store abstraction and initial `pgvector`
+- [x] T010 [P] Implement vector store abstraction and initial `pgvector`
   adapter in `apps/backend/src/retrieval/vector-store.ts` and
   `apps/backend/src/retrieval/providers/pgvector-store.ts`
-- [ ] T011 [P] Implement staff OIDC session auth middleware in
+- [x] T011 [P] Implement staff OIDC session auth middleware in
   `apps/backend/src/auth/oidc.ts` and
   `apps/backend/src/auth/staff-session.ts`
-- [ ] T012 Implement Fastify server bootstrap, plugin registration, and shared
+- [x] T012 Implement Fastify server bootstrap, plugin registration, and shared
   error handling in `apps/backend/src/server.ts`,
   `apps/backend/src/app.ts`, and `apps/backend/src/api/plugins/*.ts`
-- [ ] T013 [P] Implement backend logging and usage event plumbing in
+- [x] T013 [P] Implement backend logging and usage event plumbing in
   `apps/backend/src/usage/usage-logger.ts` and
   `apps/backend/src/api/plugins/observability.ts`
-- [ ] T014 [P] Implement widget embed bootstrap shell and API client foundation
+- [x] T014 [P] Implement widget embed bootstrap shell and API client foundation
   in `apps/widget/src/embed/bootstrap.ts`,
   `apps/widget/src/services/api-client.ts`, and
   `apps/widget/src/services/session-storage.ts`
@@ -102,35 +102,35 @@ same browser sees the transcript and fallback handling
 
 > **NOTE**: Write these tests FIRST and ensure they fail before implementation
 
-- [ ] T015 [P] [US1] Add contract tests for widget session and message endpoints
+- [x] T015 [P] [US1] Add contract tests for widget session and message endpoints
   in `apps/backend/tests/contract/test-widget-sessions-contract.ts`
-- [ ] T016 [P] [US1] Add backend integration tests for conversation create,
+- [x] T016 [P] [US1] Add backend integration tests for conversation create,
   resume, fallback, and expiry behavior in
   `apps/backend/tests/integration/test-widget-chat-flow.ts`
-- [ ] T017 [P] [US1] Add widget integration tests for open, send, refresh, and
+- [x] T017 [P] [US1] Add widget integration tests for open, send, refresh, and
   resume behavior in `apps/widget/tests/integration/test-chat-widget-flow.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Implement `ConversationSession` and `Message` repositories
+- [x] T018 [P] [US1] Implement `ConversationSession` and `Message` repositories
   in `apps/backend/src/storage/repositories/conversation-session-repository.ts`
   and `apps/backend/src/storage/repositories/message-repository.ts`
-- [ ] T019 [P] [US1] Implement chat session service in
+- [x] T019 [P] [US1] Implement chat session service in
   `apps/backend/src/chat/chat-session-service.ts`
-- [ ] T020 [US1] Implement chat completion and fallback orchestration in
+- [x] T020 [US1] Implement chat completion and fallback orchestration in
   `apps/backend/src/chat/chat-message-service.ts`
-- [ ] T021 [US1] Implement widget session routes in
+- [x] T021 [US1] Implement widget session routes in
   `apps/backend/src/api/routes/widget-sessions.ts`
-- [ ] T022 [US1] Implement widget message routes in
+- [x] T022 [US1] Implement widget message routes in
   `apps/backend/src/api/routes/widget-messages.ts`
-- [ ] T023 [P] [US1] Implement widget state hooks and transcript UI in
+- [x] T023 [P] [US1] Implement widget state hooks and transcript UI in
   `apps/widget/src/hooks/use-chat-session.ts`,
   `apps/widget/src/components/chat-widget.tsx`, and
   `apps/widget/src/components/message-list.tsx`
-- [ ] T024 [P] [US1] Implement widget composer and fallback presentation in
+- [x] T024 [P] [US1] Implement widget composer and fallback presentation in
   `apps/widget/src/components/chat-composer.tsx` and
   `apps/widget/src/components/fallback-banner.tsx`
-- [ ] T025 [US1] Implement browser resume storage and hydration logic in
+- [x] T025 [US1] Implement browser resume storage and hydration logic in
   `apps/widget/src/services/session-storage.ts` and
   `apps/widget/src/embed/bootstrap.ts`
 
@@ -149,28 +149,28 @@ transcript, and verify ordered messages plus associated usage metadata
 
 ### Tests for User Story 2
 
-- [ ] T026 [P] [US2] Add contract tests for admin conversation endpoints in
+- [x] T026 [P] [US2] Add contract tests for admin conversation endpoints in
   `apps/backend/tests/contract/test-admin-conversations-contract.ts`
-- [ ] T027 [P] [US2] Add backend integration tests for staff-authenticated
+- [x] T027 [P] [US2] Add backend integration tests for staff-authenticated
   transcript review in
   `apps/backend/tests/integration/test-admin-transcript-review.ts`
-- [ ] T028 [P] [US2] Add widget-or-admin UI integration tests for transcript
+- [x] T028 [P] [US2] Add widget-or-admin UI integration tests for transcript
   listing and transcript detail states in
   `apps/widget/tests/integration/test-transcript-review.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Implement `StaffReviewer` and transcript query repository
+- [x] T029 [P] [US2] Implement `StaffReviewer` and transcript query repository
   access in `apps/backend/src/storage/repositories/staff-reviewer-repository.ts`
   and `apps/backend/src/storage/repositories/transcript-query-repository.ts`
-- [ ] T030 [US2] Implement transcript review service in
+- [x] T030 [US2] Implement transcript review service in
   `apps/backend/src/chat/transcript-review-service.ts`
-- [ ] T031 [US2] Implement admin conversation routes with SSO protection in
+- [x] T031 [US2] Implement admin conversation routes with SSO protection in
   `apps/backend/src/api/routes/admin-conversations.ts`
-- [ ] T032 [P] [US2] Implement staff transcript review page and table in
+- [x] T032 [P] [US2] Implement staff transcript review page and table in
   `apps/widget/src/components/admin/transcript-list.tsx` and
   `apps/widget/src/components/admin/transcript-detail.tsx`
-- [ ] T033 [US2] Integrate staff login/session handling for review flows in
+- [x] T033 [US2] Integrate staff login/session handling for review flows in
   `apps/widget/src/services/staff-auth-client.ts` and
   `apps/widget/src/hooks/use-staff-session.ts`
 
@@ -189,28 +189,28 @@ confirm immediate fallback plus usage event capture
 
 ### Tests for User Story 3
 
-- [ ] T034 [P] [US3] Add contract tests for usage-aware message responses in
+- [x] T034 [P] [US3] Add contract tests for usage-aware message responses in
   `apps/backend/tests/contract/test-usage-metadata-contract.ts`
-- [ ] T035 [P] [US3] Add backend integration tests for retrieval success and
+- [x] T035 [P] [US3] Add backend integration tests for retrieval success and
   budget-triggered fallback in
   `apps/backend/tests/integration/test-retrieval-and-budget-control.ts`
-- [ ] T036 [P] [US3] Add widget integration tests for retrieval-backed answers
+- [x] T036 [P] [US3] Add widget integration tests for retrieval-backed answers
   and over-budget fallback display in
   `apps/widget/tests/integration/test-budget-fallback.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T037 [P] [US3] Implement `KnowledgeSourceReference` and `UsageRecord`
+- [x] T037 [P] [US3] Implement `KnowledgeSourceReference` and `UsageRecord`
   repositories in
   `apps/backend/src/storage/repositories/knowledge-source-reference-repository.ts`
   and `apps/backend/src/storage/repositories/usage-record-repository.ts`
-- [ ] T038 [US3] Implement retrieval orchestration service in
+- [x] T038 [US3] Implement retrieval orchestration service in
   `apps/backend/src/retrieval/retrieval-service.ts`
-- [ ] T039 [US3] Integrate retrieval and budget enforcement into chat response
+- [x] T039 [US3] Integrate retrieval and budget enforcement into chat response
   generation in `apps/backend/src/chat/chat-message-service.ts`
-- [ ] T040 [US3] Implement knowledge source capture and usage event recording in
+- [x] T040 [US3] Implement knowledge source capture and usage event recording in
   `apps/backend/src/usage/usage-recorder.ts`
-- [ ] T041 [P] [US3] Surface retrieval and usage indicators in staff review UI
+- [x] T041 [P] [US3] Surface retrieval and usage indicators in staff review UI
   in `apps/widget/src/components/admin/transcript-detail.tsx`
 
 **Checkpoint**: All user stories should now be independently functional
@@ -221,17 +221,17 @@ confirm immediate fallback plus usage event capture
 
 **Purpose**: Finalize documentation, quality gates, and cross-story hardening
 
-- [ ] T042 [P] Document environment setup and local verification notes in
+- [x] T042 [P] Document environment setup and local verification notes in
   `README.md` and `specs/001-chat-widget-mvp/quickstart.md`
-- [ ] T043 Refine shared schemas and remove duplication across apps in
+- [x] T043 Refine shared schemas and remove duplication across apps in
   `packages/shared/src/**` and `apps/backend/src/**`
-- [ ] T044 [P] Add focused unit tests for token-budget policy, session expiry,
+- [x] T044 [P] Add focused unit tests for token-budget policy, session expiry,
   and transcript formatting in `apps/backend/tests/unit/*.ts` and
   `apps/widget/tests/unit/*.ts`
-- [ ] T045 Harden security and retention enforcement for staff review and purge
+- [x] T045 Harden security and retention enforcement for staff review and purge
   behavior in `apps/backend/src/auth/*.ts` and
   `apps/backend/src/storage/jobs/*.ts`
-- [ ] T046 Run quickstart validation and record any gaps in
+- [x] T046 Run quickstart validation and record any gaps in
   `specs/001-chat-widget-mvp/quickstart.md`
 
 ---

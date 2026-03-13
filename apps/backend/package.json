@@ -1,0 +1,31 @@
+{
+  "name": "@chat-widget/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "create:staff-user": "tsx scripts/create-staff-user.ts",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "dev": "tsx watch src/server.ts",
+    "ingest:knowledge": "tsx scripts/ingest-knowledge.ts",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "vitest run",
+    "test:postgres": "vitest run tests/integration/test-postgres-persistence.ts",
+    "test:integration": "vitest run --dir tests/integration",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@chat-widget/shared": "workspace:*",
+    "dotenv": "^16.6.1",
+    "fastify": "^5.2.1",
+    "openai": "^4.91.1",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.0",
+    "drizzle-orm": "^0.40.0",
+    "tsx": "^4.19.3"
+  }
+}

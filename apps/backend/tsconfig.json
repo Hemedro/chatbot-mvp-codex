@@ -1,0 +1,7 @@
+{
+  "extends": "../../packages/config/src/tsconfig/backend.json",
+  "compilerOptions": {
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}
