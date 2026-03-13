@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@chat-widget/shared/*": ["packages/shared/src/*"],
+      "@chat-widget/config/*": ["packages/config/src/*"],
+      "@chat-widget/sdk/*": ["packages/sdk/src/*"]
+    }
+  }
+}

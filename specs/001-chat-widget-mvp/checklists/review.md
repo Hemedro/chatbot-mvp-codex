@@ -10,106 +10,106 @@ on feature context and requirements.
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are requirements defined for how the widget is embedded on a host
+- [x] CHK001 Are requirements defined for how the widget is embedded on a host
   page, including any required initialization inputs? [Gap, Spec §FR-001]
-- [ ] CHK002 Are requirements specified for how a new browser session key is
+- [x] CHK002 Are requirements specified for how a new browser session key is
   created, persisted, and reused for conversation resume? [Completeness, Spec
   §FR-002, Spec §FR-003a]
-- [ ] CHK003 Are transcript review requirements complete for both conversation
+- [x] CHK003 Are transcript review requirements complete for both conversation
   listing and single-conversation inspection flows? [Completeness, Spec §FR-005]
-- [ ] CHK004 Does the spec define what operational data must be visible to staff
+- [x] CHK004 Does the spec define what operational data must be visible to staff
   when reviewing retrieval usage and budget-triggered fallback events?
   [Completeness, Spec §FR-010]
 
 ## Requirement Clarity
 
-- [ ] CHK005 Is "clear fallback message" defined with enough specificity to keep
+- [x] CHK005 Is "clear fallback message" defined with enough specificity to keep
   authoring and review expectations unambiguous? [Clarity, Spec §FR-011]
-- [ ] CHK006 Is "supported retention window" stated consistently as exactly 30
+- [x] CHK006 Is "supported retention window" stated consistently as exactly 30
   days wherever resume and review behavior depend on it? [Clarity, Spec §FR-002a,
   Spec §FR-003a, Spec §Assumptions]
-- [ ] CHK007 Is "low-cost token usage policy" quantified with requirement-level
+- [x] CHK007 Is "low-cost token usage policy" quantified with requirement-level
   thresholds or decision rules rather than general intent only? [Clarity, Spec
   §FR-009]
-- [ ] CHK008 Is "approved knowledge content" defined clearly enough to know what
+- [x] CHK008 Is "approved knowledge content" defined clearly enough to know what
   sources are eligible for retrieval in the MVP? [Ambiguity, Spec §User Story 3]
 
 ## Requirement Consistency
 
-- [ ] CHK009 Do the resume requirements align between the primary chat flow,
+- [x] CHK009 Do the resume requirements align between the primary chat flow,
   edge cases, and assumptions without conflicting lifecycle expectations?
   [Consistency, Spec §User Story 1, Spec §Edge Cases, Spec §Assumptions]
-- [ ] CHK010 Do transcript review requirements stay consistent with the staff
+- [x] CHK010 Do transcript review requirements stay consistent with the staff
   SSO-only access decision across all relevant sections? [Consistency, Spec
   §Clarifications, Spec §FR-005a, Spec §Assumptions]
-- [ ] CHK011 Do the fallback requirements align between provider-unavailable
+- [x] CHK011 Do the fallback requirements align between provider-unavailable
   failures and token-budget failures, or do they imply different user-facing
   behavior without stating it? [Consistency, Spec §FR-004, Spec §FR-009a, Spec
   §FR-011]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK012 Can each functional requirement be traced to at least one explicit
+- [x] CHK012 Can each functional requirement be traced to at least one explicit
   acceptance scenario or measurable outcome? [Traceability, Spec §FR-001-FR-012,
   Spec §User Scenarios, Spec §Success Criteria]
-- [ ] CHK013 Are the success criteria specific enough to evaluate transcript
+- [x] CHK013 Are the success criteria specific enough to evaluate transcript
   review quality, not just transcript availability? [Measurability, Spec §SC-002]
-- [ ] CHK014 Is the over-budget behavior measurable in a way that distinguishes
+- [x] CHK014 Is the over-budget behavior measurable in a way that distinguishes
   fallback triggering from ordinary successful replies? [Measurability, Spec
   §SC-003, Spec §FR-009a]
 
 ## Scenario Coverage
 
-- [ ] CHK015 Are requirements complete for the full end-to-end journey from
+- [x] CHK015 Are requirements complete for the full end-to-end journey from
   widget open to stored transcript review by staff? [Coverage, Spec §User Story 1,
   Spec §User Story 2]
-- [ ] CHK016 Are alternate flows defined for visitors whose prior conversation
+- [x] CHK016 Are alternate flows defined for visitors whose prior conversation
   has expired or is otherwise unavailable on resume? [Gap, Spec §FR-003a, Spec
   §Edge Cases]
-- [ ] CHK017 Are requirements specified for how transcript review behaves when
+- [x] CHK017 Are requirements specified for how transcript review behaves when
   there are no retained conversations to display? [Gap, Spec §User Story 2]
 
 ## Edge Case Coverage
 
-- [ ] CHK018 Are concurrency expectations defined for repeated message submits
+- [x] CHK018 Are concurrency expectations defined for repeated message submits
   before an earlier reply completes? [Coverage, Edge Case]
-- [ ] CHK019 Does the spec define the required outcome when retrieval finds no
+- [x] CHK019 Does the spec define the required outcome when retrieval finds no
   useful knowledge but the system still needs to answer safely? [Coverage, Edge
   Case]
-- [ ] CHK020 Are expiration and purge expectations defined for conversations
+- [x] CHK020 Are expiration and purge expectations defined for conversations
   that cross the 30-day retention boundary mid-session? [Gap, Spec §FR-002a,
   Spec §Edge Cases]
 
 ## Non-Functional Requirements
 
-- [ ] CHK021 Are latency requirements defined for follow-up turns and transcript
+- [x] CHK021 Are latency requirements defined for follow-up turns and transcript
   review actions, not just first-response timing? [Completeness, Spec §SC-001,
   Plan §Performance Goals]
-- [ ] CHK022 Are security requirements sufficiently specified for SSO session
+- [x] CHK022 Are security requirements sufficiently specified for SSO session
   lifetime, logout behavior, and unauthorized access handling? [Gap, Spec
   §FR-005a]
-- [ ] CHK023 Are observability requirements defined for provider failures,
+- [x] CHK023 Are observability requirements defined for provider failures,
   retrieval usage, and token-budget events in a reviewable way? [Completeness,
   Spec §FR-010]
 
 ## Dependencies & Assumptions
 
-- [ ] CHK024 Are the assumptions about single-tenant operation and staff-only
+- [x] CHK024 Are the assumptions about single-tenant operation and staff-only
   review validated as explicit scope boundaries rather than hidden product
   limits? [Assumption, Spec §Assumptions]
-- [ ] CHK025 Are external dependency expectations defined for OpenRouter,
+- [x] CHK025 Are external dependency expectations defined for OpenRouter,
   PostgreSQL, and the staff identity provider when any of them become
   unavailable? [Dependency, Gap, Spec §FR-007, Spec §FR-005a]
 
 ## Ambiguities & Conflicts
 
-- [ ] CHK026 Is the canonical distinction between "conversation session",
+- [x] CHK026 Is the canonical distinction between "conversation session",
   "transcript", and "message" used consistently enough to avoid implementation
   drift? [Consistency, Spec §Key Entities]
-- [ ] CHK027 Does the spec define whether transcript review includes usage and
+- [x] CHK027 Does the spec define whether transcript review includes usage and
   retrieval details by default or only on deeper inspection? [Ambiguity, Spec
   §FR-005, Spec §FR-010]
-- [ ] CHK028 Is there any requirement conflict between "production-shaped MVP"
+- [x] CHK028 Is there any requirement conflict between "production-shaped MVP"
   language and the intentionally limited single-team scope assumptions?
   [Conflict, Spec §User Scenarios & Testing, Spec §Assumptions]
 
@@ -119,3 +119,4 @@ on feature context and requirements.
 - Focus areas selected: full spec coverage.
 - Depth level: lightweight author check.
 - Actor/timing: spec author, pre-implementation.
+- Resolved by spec revision on 2026-03-13.
